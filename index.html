@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif: Persamaan & Fungsi Kuadrat (30 Soal)</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- KaTeX CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        .theme-header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #1d4ed8 55%, #0f766e 100%);
+        }
+        .card-surface {
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+        }
+        .fade-slide {
+            animation: fadeSlide 0.2s ease-out;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen selection:bg-indigo-100 selection:text-indigo-950">
+
+    <!-- ===================================================================== -->
+    <!-- HEADER NAVIGASI & STATUS PENYIMPANAN                                  -->
+    <!-- ===================================================================== -->
+    <header class="theme-header text-white sticky top-0 z-40 shadow-md border-b border-indigo-950/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center text-yellow-300 text-lg shrink-0">
+                    <i class="fa-solid fa-square-root-variable"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-display font-bold text-sm sm:text-lg leading-tight truncate">
+                        Kuis Persamaan &amp; Fungsi Kuadrat (HOTS)
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-indigo-100 truncate">
+                        30 Soal • Multi-Jawaban, Mencocokkan &amp; Grafik • Tersimpan Otomatis
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <div id="saveBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-300/30 text-emerald-100 text-xs font-semibold">
+                    <i class="fa-solid fa-cloud-check text-emerald-300"></i>
+                    <span>Tersimpan Lokal</span>
+                </div>
+                <button type="button" onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Ulangi Kuis</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- KONTEN UTAMA                                                          -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Banner Ringkasan Progres & Skor Real-Time -->
+        <section class="bg-white rounded-2xl border border-slate-200 card-surface p-4 sm:p-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+                <div class="bg-indigo-50/80 border border-indigo-100 rounded-xl p-3.5">
+                    <div class="text-xs font-semibold text-indigo-700">Soal Terjawab</div>
+                    <div id="statAnswered" class="font-display text-xl sm:text-2xl font-extrabold text-indigo-950 mt-0.5">0 / 30</div>
+                </div>
+                <div class="bg-emerald-50/80 border border-emerald-100 rounded-xl p-3.5">
+                    <div class="text-xs font-semibold text-emerald-700">Jawaban Benar</div>
+                    <div id="statCorrect" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-950 mt-0.5">0</div>
+                </div>
+                <div class="bg-rose-50/80 border border-rose-100 rounded-xl p-3.5">
+                    <div class="text-xs font-semibold text-rose-700">Jawaban Salah</div>
+                    <div id="statWrong" class="font-display text-xl sm:text-2xl font-extrabold text-rose-950 mt-0.5">0</div>
+                </div>
+                <div class="bg-blue-50/80 border border-blue-100 rounded-xl p-3.5">
+                    <div class="text-xs font-semibold text-blue-700">Skor Sementara</div>
+                    <div id="statScore" class="font-display text-xl sm:text-2xl font-extrabold text-blue-950 mt-0.5">0</div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="mt-4 space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold text-slate-500">
+                    <span>Progres Pengerjaan</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-500 transition-all duration-300" style="width: 0%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layout Utama: Kartu Soal (Kiri/Atas) + Panel Navigasi 30 Soal (Kanan/Bawah) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Kolom Kiri: Kartu Soal Aktif -->
+            <section class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 card-surface p-5 sm:p-8 space-y-6 fade-slide" id="questionCardSection">
+                <!-- Metadata Soal -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <span id="qBadgeNumber" class="px-3.5 py-1 rounded-xl bg-indigo-600 text-white font-display font-extrabold text-xs sm:text-sm">
+                            Soal 1 dari 30
+                        </span>
+                        <span id="qTopicTag" class="px-3 py-1 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 text-xs font-bold">
+                            Akar &amp; Pemfaktoran
+                        </span>
+                    </div>
+                    <span id="qSourceTag" class="text-xs font-medium text-slate-500">
+                        <i class="fa-solid fa-book-open mr-1 text-teal-600"></i>
+                        <span id="qSourceText">Topik Persamaan &amp; Fungsi Kuadrat</span>
+                    </span>
+                </div>
+
+                <!-- Teks Pertanyaan -->
+                <div id="qPrompt" class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed space-y-2"></div>
+
+                <!-- Visual / Diagram SVG Opsional (untuk soal berbasis grafik/sketsa) -->
+                <div id="qDiagramContainer" class="hidden bg-slate-900 text-white rounded-2xl p-4 border border-slate-800"></div>
+
+                <!-- Pilihan Jawaban / Interaksi Multi-Jawaban / Mencocokkan -->
+                <div id="qOptions" class="space-y-3"></div>
+
+                <!-- Tombol Cek Jawaban (khusus tipe multi-jawaban & mencocokkan) -->
+                <div id="qActionBar" class="hidden pt-1">
+                    <button type="button" id="btnCheckAnswer" onclick="submitCurrentInteractiveAnswer()"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm transition shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-check-double"></i>
+                        <span>Periksa Jawaban</span>
+                    </button>
+                </div>
+
+                <!-- Umpan Balik Benar / Salah Langsung -->
+                <div id="qFeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border text-xs sm:text-sm space-y-2 fade-slide"></div>
+
+                <!-- Tombol Navigasi Bawah Kartu Soal -->
+                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" id="btnPrev" onclick="navigateQuestion(currentIndex - 1)"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="toggleSummaryPanel()"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold text-xs sm:text-sm transition cursor-pointer">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Rekap Hasil</span>
+                        </button>
+
+                        <button type="button" id="btnNext" onclick="navigateQuestion(currentIndex + 1)"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition shadow-sm disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                            <span>Berikutnya</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kolom Kanan: Panel Navigasi Nomor 1 - 30 -->
+            <aside class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 card-surface p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h2 class="font-display font-bold text-slate-900 text-sm sm:text-base">
+                        <i class="fa-solid fa-grid-2 text-indigo-600 mr-1.5"></i> Navigasi 30 Soal
+                    </h2>
+                    <span class="text-xs font-semibold text-slate-500">Klik nomor</span>
+                </div>
+
+                <!-- Legenda Status -->
+                <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-600">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Aktif
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Benar
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Salah
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Belum
+                    </span>
+                </div>
+
+                <!-- Grid Tombol Nomor 1 sampai 30 -->
+                <div id="navGrid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-2"></div>
+
+                <!-- Filter Cepat -->
+                <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2 text-xs">
+                    <button type="button" onclick="jumpToFirstUnanswered()"
+                        class="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-forward-step mr-1 text-indigo-600"></i> Soal Belum Diisi
+                    </button>
+                    <button type="button" onclick="toggleSummaryPanel()"
+                        class="flex-1 py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-flag-checkered mr-1"></i> Lihat Nilai Akhir
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- PANEL REKAP HASIL & EVALUASI PER TOPIK                            -->
+        <!-- ================================================================= -->
+        <section id="summarySection" class="hidden bg-white rounded-3xl border border-slate-200 card-surface p-6 sm:p-8 space-y-6 fade-slide">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Rekap Hasil &amp; Evaluasi Kuis</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Ringkasan capaian dari 30 soal yang tersimpan di perangkat Anda</p>
+                </div>
+                <button type="button" onclick="toggleSummaryPanel()" class="px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
+                    <i class="fa-solid fa-xmark mr-1"></i> Tutup Rekap
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                    <div class="text-xs font-bold text-indigo-700">Nilai Akhir (Skala 100)</div>
+                    <div id="finalGrade" class="font-display text-3xl font-extrabold text-indigo-950 mt-1">0</div>
+                    <div id="finalPredicate" class="text-xs font-semibold text-indigo-800 mt-1">Mulai kerjakan soal untuk melihat predikat</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <div class="text-xs font-bold text-emerald-700">Ketepatan Jawaban</div>
+                    <div id="accuracyRate" class="font-display text-3xl font-extrabold text-emerald-950 mt-1">0%</div>
+                    <div id="accuracyDetail" class="text-xs font-semibold text-emerald-800 mt-1">0 benar dari 0 terjawab</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                    <div class="text-xs font-bold text-amber-800">Sisa Soal Belum Dijawab</div>
+                    <div id="remainingCount" class="font-display text-3xl font-extrabold text-amber-950 mt-1">30</div>
+                    <div class="text-xs font-semibold text-amber-800 mt-1">Klik nomor pada navigasi untuk melengkapi</div>
+                </div>
+            </div>
+
+            <div id="topicBreakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-5 border-t border-slate-800 mt-10 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>Kuis Interaktif Persamaan &amp; Fungsi Kuadrat (30 Soal)</p>
+            <p>Jawaban &amp; posisi soal otomatis tersimpan di <code class="text-slate-300">localStorage</code></p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL KONFIRMASI ULANGI KUIS (TANPA alert/confirm)                    -->
+    <!-- ===================================================================== -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 shadow-xl fade-slide">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-base shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-slate-900 text-base">Ulangi Kuis dari Awal?</h3>
+                    <p class="text-xs text-slate-500">Semua jawaban yang sudah tersimpan akan dihapus.</p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer">
+                    Batal
+                </button>
+                <button type="button" onclick="confirmResetQuiz()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white cursor-pointer">
+                    Ya, Reset Jawaban
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DATA 30 SOAL & LOGIKA APLIKASI                                        -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'kuis_pk_fk_30_soal_hots_v2';
+
+        /**
+         * Helper untuk merender diagram SVG presisi secara matematis agar
+         * kurva parabola, titik puncak, dan titik potong sumbu selalu menyatu.
+         */
+        function makeParabolaSvg(mode, labelText = '') {
+            const width = 180;
+            const height = 120;
+            const plotBottom = labelText ? 104 : 112;
+            const plotTop = 10;
+
+            /**
+             * Menghasilkan path SVG dari fungsi matematika y = fn(x) pada sistem koordinat
+             * dengan pusat (ox, oy) dan skala (sx, sy).
+             */
+            function buildCurvePath(fn, ox, oy, sx, sy, xMin, xMax, steps = 60) {
+                let d = '';
+                for (let i = 0; i <= steps; i++) {
+                    const x = xMin + ((xMax - xMin) * i) / steps;
+                    const y = fn(x);
+                    const px = ox + x * sx;
+                    const py = oy - y * sy;
+                    const clampedY = Math.max(plotTop - 16, Math.min(plotBottom + 16, py));
+                    d += `${i === 0 ? 'M' : 'L'} ${px.toFixed(1)} ${clampedY.toFixed(1)} `;
+                }
+                return d.trim();
+            }
+
+            if (mode === 'up_pos_c') {
+                const ox = 112;
+                const oy = 46;
+                const sx = 12;
+                const sy = 4;
+                const pathD = buildCurvePath(x => x * x + 2 * x - 8, ox, oy, sx, sy, -5.8, 3.8);
+
+                const xNeg4 = ox + (-4) * sx;
+                const xPos2 = ox + 2 * sx;
+                const yNeg8 = oy - (-8) * sy;
+
+                return `
+                    <svg viewBox="0 0 ${width} ${height}" class="w-40 h-28 bg-slate-900 rounded-xl p-1.5 shrink-0 border border-slate-700">
+                        <line x1="10" y1="${oy}" x2="170" y2="${oy}" stroke="#94a3b8" stroke-width="1.3"/>
+                        <line x1="${ox}" y1="${plotBottom}" x2="${ox}" y2="${plotTop}" stroke="#94a3b8" stroke-width="1.3"/>
+                        <path d="${pathD}" stroke="#38bdf8" stroke-width="2.4" fill="none"/>
+                        <circle cx="${xNeg4.toFixed(1)}" cy="${oy}" r="3" fill="#facc15"/>
+                        <text x="${(xNeg4 - 10).toFixed(1)}" y="${(oy - 6).toFixed(1)}" fill="#facc15" font-size="8.5">-4</text>
+                        <circle cx="${xPos2.toFixed(1)}" cy="${oy}" r="3" fill="#facc15"/>
+                        <text x="${(xPos2 + 4).toFixed(1)}" y="${(oy - 6).toFixed(1)}" fill="#facc15" font-size="8.5">2</text>
+                        <circle cx="${ox}" cy="${yNeg8.toFixed(1)}" r="3" fill="#34d399"/>
+                        <text x="${(ox + 5).toFixed(1)}" y="${(yNeg8 + 3).toFixed(1)}" fill="#34d399" font-size="8.5">(0,-8)</text>
+                        ${labelText ? `<text x="90" y="116" fill="#cbd5e1" font-size="8" text-anchor="middle">${labelText}</text>` : ''}
+                    </svg>
+                `;
+            }
+
+            if (mode === 'down_neg_b') {
+                const ox = 56;
+                const oy = 76;
+                const sx = 16;
+                const sy = 12;
+                const pathD = buildCurvePath(x => -0.25 * Math.pow(x - 2, 2) + 4, ox, oy, sx, sy, -2.5, 6.5);
+
+                const yC = oy - 3 * sy;
+                const pX = ox + 2 * sx;
+                const pY = oy - 4 * sy;
+
+                return `
+                    <svg viewBox="0 0 ${width} ${height}" class="w-40 h-28 bg-slate-900 rounded-xl p-1.5 shrink-0 border border-slate-700">
+                        <line x1="10" y1="${oy}" x2="170" y2="${oy}" stroke="#94a3b8" stroke-width="1.3"/>
+                        <line x1="${ox}" y1="${plotBottom}" x2="${ox}" y2="${plotTop}" stroke="#94a3b8" stroke-width="1.3"/>
+                        <path d="${pathD}" stroke="#f472b6" stroke-width="2.4" fill="none"/>
+                        <circle cx="${ox}" cy="${yC.toFixed(1)}" r="3" fill="#34d399"/>
+                        <text x="${(ox - 24).toFixed(1)}" y="${(yC + 3).toFixed(1)}" fill="#34d399" font-size="8.5">c=3</text>
+                        <circle cx="${pX.toFixed(1)}" cy="${pY.toFixed(1)}" r="3.2" fill="#facc15"/>
+                        <text x="${(pX + 5).toFixed(1)}" y="${(pY + 2).toFixed(1)}" fill="#facc15" font-size="8.5">P(2,4)</text>
+                        ${labelText ? `<text x="90" y="116" fill="#cbd5e1" font-size="8" text-anchor="middle">${labelText}</text>` : ''}
+                    </svg>
+                `;
+            }
+
+            if (mode === 'down_vertex_y') {
+                const ox = 90;
+                const oy = 78;
+                const sx = 18;
+                const sy = 13;
+                const pathD = buildCurvePath(x => -x * x + 4, ox, oy, sx, sy, -2.6, 2.6);
+
+                const pX = ox + 0 * sx;
+                const pY = oy - 4 * sy;
+                const xPos2 = ox + 2 * sx;
+                const xNeg2 = ox + (-2) * sx;
+
+                return `
+                    <svg viewBox="0 0 ${width} ${height}" class="w-40 h-28 bg-slate-900 rounded-xl p-1.5 shrink-0 border border-slate-700">
+                        <line x1="10" y1="${oy}" x2="170" y2="${oy}" stroke="#94a3b8" stroke-width="1.3"/>
+                        <line x1="${ox}" y1="${plotBottom}" x2="${ox}" y2="${plotTop}" stroke="#94a3b8" stroke-width="1.3"/>
+                        <path d="${pathD}" stroke="#60a5fa" stroke-width="2.4" fill="none"/>
+                        <circle cx="${pX.toFixed(1)}" cy="${pY.toFixed(1)}" r="3.4" fill="#facc15"/>
+                        <text x="${(pX + 6).toFixed(1)}" y="${(pY + 3).toFixed(1)}" fill="#facc15" font-size="8.5">(0,4)</text>
+                        <circle cx="${xPos2.toFixed(1)}" cy="${oy}" r="3" fill="#34d399"/>
+                        <text x="${(xPos2 + 4).toFixed(1)}" y="${(oy - 5).toFixed(1)}" fill="#34d399" font-size="8.5">(2,0)</text>
+                        <circle cx="${xNeg2.toFixed(1)}" cy="${oy}" r="3" fill="#34d399"/>
+                        <text x="${(xNeg2 - 22).toFixed(1)}" y="${(oy - 5).toFixed(1)}" fill="#34d399" font-size="8.5">(-2,0)</text>
+                        ${labelText ? `<text x="90" y="116" fill="#cbd5e1" font-size="8" text-anchor="middle">${labelText}</text>` : ''}
+                    </svg>
+                `;
+            }
+
+            if (mode === 'up_tangent') {
+                const ox = 65;
+                const oy = 84;
+                const sx = 24;
+                const sy = 16;
+                const pathD = buildCurvePath(x => Math.pow(x - 1, 2), ox, oy, sx, sy, -1.3, 3.3);
+
+                const tX = ox + 1 * sx;
+                const tY = oy - 0 * sy;
+
+                return `
+                    <svg viewBox="0 0 ${width} ${height}" class="w-40 h-28 bg-slate-900 rounded-xl p-1.5 shrink-0 border border-slate-700">
+                        <line x1="10" y1="${oy}" x2="170" y2="${oy}" stroke="#94a3b8" stroke-width="1.3"/>
+                        <line x1="${ox}" y1="${plotBottom}" x2="${ox}" y2="${plotTop}" stroke="#94a3b8" stroke-width="1.3"/>
+                        <path d="${pathD}" stroke="#a78bfa" stroke-width="2.4" fill="none"/>
+                        <circle cx="${tX.toFixed(1)}" cy="${tY.toFixed(1)}" r="3.4" fill="#facc15"/>
+                        <text x="${(tX + 5).toFixed(1)}" y="${(tY - 5).toFixed(1)}" fill="#facc15" font-size="8.5">(1,0)</text>
+                        ${labelText ? `<text x="90" y="116" fill="#cbd5e1" font-size="8" text-anchor="middle">${labelText}</text>` : ''}
+                    </svg>
+                `;
+            }
+
+            const ox = 42;
+            const oy = 76;
+            const sx = 22;
+            const sy = 11;
+            const pathD = buildCurvePath(x => -(x - 1) * (x - 5), ox, oy, sx, sy, 0.2, 5.8);
+
+            const x1Px = ox + 1 * sx;
+            const x2Px = ox + 5 * sx;
+            const vPx = ox + 3 * sx;
+            const vPy = oy - 4 * sy;
+
+            return `
+                <svg viewBox="0 0 ${width} ${height}" class="w-40 h-28 bg-slate-900 rounded-xl p-1.5 shrink-0 border border-slate-700">
+                    <line x1="10" y1="${oy}" x2="170" y2="${oy}" stroke="#94a3b8" stroke-width="1.3"/>
+                    <line x1="${ox}" y1="${plotBottom}" x2="${ox}" y2="${plotTop}" stroke="#94a3b8" stroke-width="1.3"/>
+                    <path d="${pathD}" stroke="#fbbf24" stroke-width="2.4" fill="none"/>
+                    <circle cx="${x1Px.toFixed(1)}" cy="${oy}" r="3" fill="#38bdf8"/>
+                    <text x="${(x1Px - 4).toFixed(1)}" y="${(oy + 11).toFixed(1)}" fill="#38bdf8" font-size="8.5">1</text>
+                    <circle cx="${x2Px.toFixed(1)}" cy="${oy}" r="3" fill="#38bdf8"/>
+                    <text x="${(x2Px - 4).toFixed(1)}" y="${(oy + 11).toFixed(1)}" fill="#38bdf8" font-size="8.5">5</text>
+                    <circle cx="${vPx.toFixed(1)}" cy="${vPy.toFixed(1)}" r="3.4" fill="#facc15"/>
+                    <text x="${(vPx + 5).toFixed(1)}" y="${(vPy + 3).toFixed(1)}" fill="#facc15" font-size="8.5">(3,4)</text>
+                    ${labelText ? `<text x="90" y="116" fill="#cbd5e1" font-size="8" text-anchor="middle">${labelText}</text>` : ''}
+                </svg>
+            `;
+        }
+
+        // 30 Soal HOTS Persamaan & Fungsi Kuadrat dengan kunci, pilihan, dan langkah penyelesaian rinci
+        const questions = [
+            {
+                id: 1,
+                type: 'single',
+                topic: 'Diskriminan & Kedudukan Grafik',
+                source: 'Rujukan Hal. 131 No. 3',
+                prompt: 'Kurva parabola $y = x^2 - px - (p + 1)$ memotong sumbu-$X$ di dua titik yang berbeda. Syarat nilai $p$ yang memenuhi adalah...',
+                options: [
+                    { key: 'A', label: '$-2 < p < 6$' },
+                    { key: 'B', label: '$p \\in \\mathbb{R}$ dengan $p \\neq -2$' },
+                    { key: 'C', label: '$p = -2$ saja' },
+                    { key: 'D', label: 'Tidak ada nilai $p$ yang memenuhi' }
+                ],
+                correct: 'B',
+                explanation: '<strong>Langkah 1:</strong> Identifikasi $a = 1$, $b = -p$, dan $c = -(p + 1)$.<br><strong>Langkah 2:</strong> Hitung diskriminan:<br>$$D = b^2 - 4ac = (-p)^2 - 4(1)(-(p+1)) = p^2 + 4p + 4 = (p + 2)^2$$<br><strong>Langkah 3:</strong> Syarat memotong sumbu-$X$ di dua titik berbeda adalah $D > 0$, yaitu $(p + 2)^2 > 0$. Karena kuadrat bilangan real selalu $\\ge 0$ dan bernilai $0$ hanya ketika $p = -2$, maka syaratnya adalah <strong>$p \\in \\mathbb{R}$ dengan $p \\neq -2$</strong>.'
+            },
+            {
+                id: 2,
+                type: 'single',
+                topic: 'Tanda Koefisien Grafik Parabola',
+                source: 'Rujukan Hal. 130 No. 2',
+                prompt: 'Perhatikan sketsa grafik parabola $y = ax^2 + bx + c$ berikut. Tanda koefisien $a$, $b$, dan $c$ yang memenuhi adalah...',
+                diagram: `
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        ${makeParabolaSvg('down_neg_b', 'Hal. 130 No. 2')}
+                        <div class="text-xs text-slate-200 space-y-1">
+                            <div class="font-bold text-yellow-300">Petunjuk Analisis Visual:</div>
+                            <p>&bull; Mulut kurva menghadap ke bawah.</p>
+                            <p>&bull; Memotong sumbu-$Y$ di atas titik asal $O$ ($y > 0$).</p>
+                            <p>&bull; Titik puncak berada di sebelah kanan sumbu-$Y$ ($x_P > 0$).</p>
+                        </div>
+                    </div>
+                `,
+                options: [
+                    { key: 'A', label: '$a < 0,\\; b < 0,\\; c > 0$' },
+                    { key: 'B', label: '$a > 0,\\; b > 0,\\; c < 0$' },
+                    { key: 'C', label: '$a < 0,\\; b > 0,\\; c > 0$' },
+                    { key: 'D', label: '$a < 0,\\; b > 0,\\; c < 0$' }
+                ],
+                correct: 'C',
+                explanation: '<strong>Langkah 1:</strong> Kurva terbuka ke bawah sehingga $a < 0$.<br><strong>Langkah 2:</strong> Grafik memotong sumbu-$Y$ di atas sumbu-$X$ ($y = c > 0$) sehingga $c > 0$.<br><strong>Langkah 3:</strong> Sumbu simetri $x_P = -\\dfrac{b}{2a}$ berada di kanan sumbu-$Y$ ($x_P > 0$). Karena $a < 0$, penyebut $2a < 0$, maka agar $-\\dfrac{b}{2a} > 0$ haruslah $b > 0$. Jadi tanda yang memenuhi adalah <strong>$a < 0,\\; b > 0,\\; c > 0$</strong>.'
+            },
+            {
+                id: 3,
+                type: 'multi',
+                topic: 'Analisis Fungsi Kuadrat (Multi-Jawaban)',
+                source: 'Rujukan Hal. 141 Zona TKA No. 1',
+                prompt: 'Diketahui fungsi kuadrat $f(x) = -x^2 - 2x + 15$. Pilih <strong>semua pernyataan yang benar</strong> (jawaban benar dapat lebih dari satu)!',
+                options: [
+                    { key: 'A', label: 'Grafik $f(x)$ memotong sumbu-$Y$ di titik $(0, 15)$' },
+                    { key: 'B', label: 'Grafik $f(x)$ memotong sumbu-$X$ di dua titik berbeda' },
+                    { key: 'C', label: 'Nilai maksimum grafik $f(x)$ adalah $y = 16$' },
+                    { key: 'D', label: 'Sumbu simetri grafik $f(x)$ adalah garis $x = 1$' }
+                ],
+                correct: ['A', 'B', 'C'],
+                explanation: '<strong>Langkah 1 (Potong sumbu-$Y$):</strong> Substitusikan $x = 0$, diperoleh $f(0) = -(0)^2 - 2(0) + 15 = 15$, sehingga memotong sumbu-$Y$ di $(0, 15)$ <strong>(A benar)</strong>.<br><strong>Langkah 2 (Potong sumbu-$X$):</strong> Hitung diskriminan $D = (-2)^2 - 4(-1)(15) = 4 + 60 = 64 > 0$, artinya memotong sumbu-$X$ di dua titik berbeda ($x = -5$ dan $x = 3$) <strong>(B benar)</strong>.<br><strong>Langkah 3 (Puncak &amp; simetri):</strong> Sumbu simetri adalah $x_P = -\\dfrac{-2}{2(-1)} = -1$ (bukan $1$, jadi D salah), dan nilai maksimumnya $y_{\\text{maks}} = f(-1) = -(-1)^2 - 2(-1) + 15 = -1 + 2 + 15 = 16$ <strong>(C benar)</strong>.'
+            },
+            {
+                id: 4,
+                type: 'match',
+                topic: 'Mencocokkan Sifat Grafik Parabola',
+                source: 'Rujukan Hal. 143 No. 2',
+                prompt: 'Cocokkan setiap pernyataan berikut terkait parabola $y = -x^2 + 6x - 5$ dengan status <strong>Benar</strong> atau <strong>Salah</strong>!',
+                pairs: [
+                    { id: 'p1', statement: 'Sumbu simetri grafik terletak pada garis $x = 3$.', answer: 'Benar' },
+                    { id: 'p2', statement: 'Titik balik maksimum grafik berada pada koordinat $(3, 4)$.', answer: 'Benar' },
+                    { id: 'p3', statement: 'Grafik terbuka ke atas karena konstanta $c = -5$.', answer: 'Salah' },
+                    { id: 'p4', statement: 'Titik potong grafik dengan sumbu-$Y$ adalah $(0, 5)$.', answer: 'Salah' }
+                ],
+                explanation: '<strong>Langkah 1:</strong> Pada $y = -x^2 + 6x - 5$, diperoleh $a = -1,\\; b = 6,\\; c = -5$. Sumbu simetri adalah $x_P = -\\dfrac{6}{2(-1)} = 3$ <strong>(p1 Benar)</strong>.<br><strong>Langkah 2:</strong> Substitusikan $x = 3$ ke fungsi: $y_P = -(3)^2 + 6(3) - 5 = -9 + 18 - 5 = 4$, sehingga titik puncaknya $(3, 4)$ <strong>(p2 Benar)</strong>.<br><strong>Langkah 3:</strong> Karena $a = -1 < 0$, kurva terbuka ke bawah (bukan terbuka ke atas karena $c$) <strong>(p3 Salah)</strong>.<br><strong>Langkah 4:</strong> Untuk $x = 0$, nilai $y = -5$, sehingga titik potong sumbu-$Y$ adalah $(0, -5)$ <strong>(p4 Salah)</strong>.'
+            },
+            {
+                id: 5,
+                type: 'single',
+                topic: 'Pilihan Jawaban Berbentuk Grafik',
+                source: 'Rujukan Hal. 131 No. 5',
+                prompt: 'Grafik yang paling sesuai untuk fungsi kuadrat $y = x^2 + 2x - 8$ (memotong sumbu-$X$ di $(-4, 0)$ dan $(2, 0)$, serta memotong sumbu-$Y$ di $(0, -8)$) ditunjukkan oleh gambar...',
+                options: [
+                    { key: 'A', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik A</span>' + makeParabolaSvg('down_peak_1_5', 'Potong (1,0), (5,0), P(3,4)') + '</div>' },
+                    { key: 'B', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik B</span>' + makeParabolaSvg('up_pos_c', 'Potong (-4,0), (2,0), (0,-8)') + '</div>' },
+                    { key: 'C', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik C</span>' + makeParabolaSvg('up_tangent', 'Menyinggung di (1,0)') + '</div>' },
+                    { key: 'D', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik D</span>' + makeParabolaSvg('down_vertex_y', 'Puncak (0,4), Potong (±2,0)') + '</div>' }
+                ],
+                correct: 'B',
+                explanation: '<strong>Langkah 1:</strong> Karena koefisien $a = 1 > 0$, grafik parabola terbuka ke atas.<br><strong>Langkah 2:</strong> Faktorkan persamaan $x^2 + 2x - 8 = 0$ menjadi $(x + 4)(x - 2) = 0$, sehingga titik potong sumbu-$X$ berada di $(-4, 0)$ dan $(2, 0)$.<br><strong>Langkah 3:</strong> Substitusikan $x = 0$ untuk memperoleh $y = -8$, yaitu titik potong sumbu-$Y$ di $(0, -8)$. Seluruh ciri ini sesuai dengan <strong>Grafik B</strong>.'
+            },
+            {
+                id: 6,
+                type: 'multi',
+                topic: 'Akar Saling Berkebalikan & Diskriminan',
+                source: 'Rujukan Hal. 143 No. 5',
+                prompt: 'Diketahui persamaan kuadrat $6x^2 + (3p - 10)x - (5p - 1) = 0$ memiliki akar-akar $x_1$ dan $x_2$ yang saling berkebalikan. Pilih <strong>semua pernyataan yang benar</strong>!',
+                options: [
+                    { key: 'A', label: 'Nilai $p$ yang memenuhi syarat saling berkebalikan adalah $p = -1$' },
+                    { key: 'B', label: 'Hasil kali akar-akarnya adalah $x_1 \\cdot x_2 = 1$' },
+                    { key: 'C', label: 'Untuk $p = -1$, jumlah akar-akarnya adalah $x_1 + x_2 = \\frac{13}{6}$' },
+                    { key: 'D', label: 'Untuk $p = -1$, persamaan kuadrat tersebut adalah $6x^2 - 13x + 6 = 0$' }
+                ],
+                correct: ['A', 'B', 'C', 'D'],
+                explanation: '<strong>Langkah 1:</strong> Jika akar saling berkebalikan ($x_2 = \\dfrac{1}{x_1}$), maka hasil kalinya memenuhi $x_1 \\cdot x_2 = 1$ <strong>(B benar)</strong>.<br><strong>Langkah 2:</strong> Dari bentuk persamaan, $x_1 \\cdot x_2 = \\dfrac{-(5p - 1)}{6} = 1$, sehingga $-(5p - 1) = 6 \\iff -5p + 1 = 6 \\iff -5p = 5 \\iff p = -1$ <strong>(A benar)</strong>.<br><strong>Langkah 3:</strong> Substitusikan $p = -1$ ke persamaan awal sehingga diperoleh $6x^2 - 13x + 6 = 0$ <strong>(D benar)</strong>, dan jumlah akarnya adalah $x_1 + x_2 = -\\dfrac{-13}{6} = \\dfrac{13}{6}$ <strong>(C benar)</strong>.'
+            },
+            {
+                id: 7,
+                type: 'single',
+                topic: 'Kecukupan Pernyataan (1) & (2)',
+                source: 'Rujukan Hal. 137 No. 2',
+                prompt: 'Akar-akar persamaan $-3x^2 + 15x - 3k = 0$ adalah $x_1$ dan $x_2$. Berapakah nilai $k$? Tentukan apakah pernyataan (1) dan (2) cukup:<br>(1) $x_1 + x_2 - x_1^2 + x_2^2 = 0$<br>(2) $\\frac{1}{x_1} + \\frac{1}{x_2} = 2$',
+                options: [
+                    { key: 'A', label: 'Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup' },
+                    { key: 'B', label: 'Dua pernyataan bersama-sama cukup, tetapi satu pernyataan saja tidak cukup' },
+                    { key: 'C', label: 'Pernyataan (1) saja cukup atau pernyataan (2) saja cukup' },
+                    { key: 'D', label: 'Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup' }
+                ],
+                correct: 'D',
+                explanation: '<strong>Langkah 1:</strong> Dari persamaan $-3x^2 + 15x - 3k = 0$, berlaku $x_1 + x_2 = -\\dfrac{15}{-3} = 5$ dan $x_1 \\cdot x_2 = \\dfrac{-3k}{-3} = k$.<br><strong>Langkah 2 (Pernyataan 2):</strong> $\\dfrac{1}{x_1} + \\dfrac{1}{x_2} = \\dfrac{x_1 + x_2}{x_1x_2} = \\dfrac{5}{k} = 2$, sehingga $k = \\dfrac{5}{2}$. Nilai $k$ ditentukan secara tunggal, jadi <strong>pernyataan (2) saja cukup</strong>.<br><strong>Langkah 3 (Pernyataan 1):</strong> Bentuk $x_1 + x_2 - (x_1^2 - x_2^2) = 0$ hanya melibatkan selisih akar dan tidak memuat parameter $k$, sehingga pernyataan (1) saja tidak cukup.'
+            },
+            {
+                id: 8,
+                type: 'single',
+                topic: 'Membaca Grafik Parabola',
+                source: 'Rujukan Hal. 149 No. 17',
+                prompt: 'Perhatikan grafik parabola berikut yang memotong sumbu-$X$ di $(-2, 0)$ dan $(2, 0)$ serta berpuncak di $(0, 4)$. Persamaan fungsi kuadrat tersebut adalah...',
+                diagram: `
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        ${makeParabolaSvg('down_vertex_y', 'Puncak (0,4), Potong (±2,0)')}
+                        <div class="text-xs text-slate-200 space-y-1">
+                            <div class="font-bold text-blue-300">Informasi dari Grafik:</div>
+                            <p>&bull; Titik puncak berada tepat pada sumbu-$Y$ di $(0, 4)$.</p>
+                            <p>&bull; Grafik terbuka ke bawah dan melewati $(2, 0)$ serta $(-2, 0)$.</p>
+                        </div>
+                    </div>
+                `,
+                options: [
+                    { key: 'A', label: '$y = x^2 - 4$' },
+                    { key: 'B', label: '$y = -2x^2 + 4$' },
+                    { key: 'C', label: '$y = -x^2 + 2x + 4$' },
+                    { key: 'D', label: '$y = -x^2 + 4$' }
+                ],
+                correct: 'D',
+                explanation: '<strong>Langkah 1:</strong> Gunakan bentuk puncak $y = a(x - x_P)^2 + y_P$ dengan koordinat puncak $(0, 4)$:<br>$$y = a(x - 0)^2 + 4 = ax^2 + 4$$<br><strong>Langkah 2:</strong> Substitusikan titik $(2, 0)$ ke persamaan:<br>$$0 = a(2)^2 + 4$$<br>$$4a = -4 \\iff a = -1$$<br><strong>Langkah 3:</strong> Substitusikan kembali $a = -1$, sehingga persamaan fungsinya adalah <strong>$y = -x^2 + 4$</strong>.'
+            },
+            {
+                id: 9,
+                type: 'match',
+                topic: 'Mencocokkan Luas Lahan & Kawat Duri',
+                source: 'Rujukan Hal. 152–153 No. 3–4',
+                prompt: 'Berdasarkan pemodelan lahan berpagar kawat duri (luas maksimum saat simetris), cocokkan pernyataan berikut ke <strong>Benar</strong> atau <strong>Salah</strong>!',
+                pairs: [
+                    { id: 'm1', statement: 'Untuk pagar tiga sisi dengan panjang kawat tetap $200\\text{ m}$, luas maksimum tercapai saat lebar $x = 50\\text{ m}$.', answer: 'Benar' },
+                    { id: 'm2', statement: 'Jika luas lahan $L(x) = -2x^2 + 200x$, nilai maksimumnya terjadi saat $x = 25\\text{ m}$.', answer: 'Salah' },
+                    { id: 'm3', statement: 'Koefisien $a < 0$ pada fungsi luas $L(x)$ menjamin kurva memiliki nilai maksimum.', answer: 'Benar' },
+                    { id: 'm4', statement: 'Pada fungsi kuadrat dengan $a > 0$, titik baliknya merupakan titik balik maksimum.', answer: 'Salah' }
+                ],
+                explanation: '<strong>Langkah 1:</strong> Dari kawat sepanjang $200\\text{ m}$, berlaku $2x + p = 200 \\iff p = 200 - 2x$, sehingga luasnya $L(x) = x(200 - 2x) = -2x^2 + 200x$.<br><strong>Langkah 2:</strong> Absis puncak adalah $x = -\\dfrac{200}{2(-2)} = \\dfrac{200}{4} = 50\\text{ m}$ <strong>(m1 Benar, m2 Salah)</strong>.<br><strong>Langkah 3:</strong> Karena $a = -2 < 0$, kurva terbuka ke bawah dan memiliki nilai maksimum <strong>(m3 Benar)</strong>; sebaliknya jika $a > 0$, titik baliknya merupakan titik balik minimum <strong>(m4 Salah)</strong>.'
+            },
+            {
+                id: 10,
+                type: 'single',
+                topic: 'Pilihan Jawaban Berbentuk Grafik',
+                source: 'Analisis Akar Kembar & Menyinggung Sumbu-X',
+                prompt: 'Manakah grafik yang mewakili fungsi kuadrat yang <strong>menyinggung sumbu-$X$</strong> ($D = 0$) dan terbuka ke atas ($a > 0$)?',
+                options: [
+                    { key: 'A', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik A</span>' + makeParabolaSvg('up_pos_c', 'a > 0, D > 0') + '</div>' },
+                    { key: 'B', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik B</span>' + makeParabolaSvg('up_tangent', 'a > 0, D = 0') + '</div>' },
+                    { key: 'C', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik C</span>' + makeParabolaSvg('down_peak_1_5', 'a < 0, D > 0') + '</div>' },
+                    { key: 'D', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik D</span>' + makeParabolaSvg('down_vertex_y', 'a < 0, D > 0') + '</div>' }
+                ],
+                correct: 'B',
+                explanation: '<strong>Langkah 1:</strong> Syarat grafik terbuka ke atas adalah koefisien $a > 0$.<br><strong>Langkah 2:</strong> Syarat grafik menyinggung sumbu-$X$ di satu titik adalah diskriminan $D = 0$, sehingga ordinat titik puncak $y_P = -\\dfrac{D}{4a} = 0$. Kondisi ini ditunjukkan oleh <strong>Grafik B</strong>.'
+            },
+            {
+                id: 11,
+                type: 'multi',
+                topic: 'Sifat Akar Persamaan Kuadrat',
+                source: 'Rujukan Hal. 137 No. 7',
+                prompt: 'Pada persamaan kuadrat $ax^2 + bx + c = 0$ ($a \\neq 0$), pilih <strong>semua kondisi yang benar</strong> mengenai sifat akar-akarnya!',
+                options: [
+                    { key: 'A', label: 'Akar-akar saling berlawanan ($x_2 = -x_1$) terjadi jika $b = 0$ dan $D > 0$' },
+                    { key: 'B', label: 'Akar-akar saling berkebalikan ($x_2 = \\frac{1}{x_1}$) terjadi jika $c = a$' },
+                    { key: 'C', label: 'Salah satu akar bernilai $0$ terjadi jika $c = 0$ dan $b \\neq 0$' },
+                    { key: 'D', label: 'Jika $D < 0$, persamaan memiliki dua akar real yang sama besar' }
+                ],
+                correct: ['A', 'B', 'C'],
+                explanation: '<strong>Langkah 1:</strong> Jika $b = 0$ dan $D > 0$, maka $x_1 + x_2 = -\\dfrac{0}{a} = 0$, sehingga $x_2 = -x_1$ dengan dua akar real berbeda <strong>(A benar)</strong>.<br><strong>Langkah 2:</strong> Jika $c = a$, maka $x_1 \\cdot x_2 = \\dfrac{c}{a} = 1$, sehingga $x_2 = \\dfrac{1}{x_1}$ <strong>(B benar)</strong>.<br><strong>Langkah 3:</strong> Jika $c = 0$, persamaan menjadi $x(ax + b) = 0$ sehingga salah satu akarnya sama dengan $0$ <strong>(C benar)</strong>. Jika $D < 0$, tidak ada akar real (D salah).'
+            },
+            {
+                id: 12,
+                type: 'single',
+                topic: 'Kecukupan Pernyataan (1) & (2)',
+                source: 'Rujukan Hal. 139 No. 11',
+                prompt: 'Diketahui parabola $f(x) = mx^2 + (m + 2)x + 32$. Berapakah nilai ekstremnya? Tentukan kecukupan pernyataan:<br>(1) Nilai $m = 2$<br>(2) Sumbu simetri $x = -2$',
+                options: [
+                    { key: 'A', label: 'Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup' },
+                    { key: 'B', label: 'Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup' },
+                    { key: 'C', label: 'Pernyataan (1) saja cukup atau pernyataan (2) saja cukup' },
+                    { key: 'D', label: 'Dua pernyataan bersama-sama cukup, tetapi satu pernyataan saja tidak cukup' }
+                ],
+                correct: 'C',
+                explanation: '<strong>Langkah 1 (Pernyataan 1):</strong> Jika $m = 2$, fungsi menjadi $f(x) = 2x^2 + 4x + 32$, sehingga nilai ekstremnya dapat dihitung tunggal <strong>(1 saja cukup)</strong>.<br><strong>Langkah 2 (Pernyataan 2):</strong> Sumbu simetri $x_P = -\\dfrac{m + 2}{2m} = -2$ menghasilkan $-m - 2 = -4m \\iff 3m = 2 \\iff m = \\dfrac{2}{3}$, sehingga nilai ekstremnya juga dapat dihitung tunggal <strong>(2 saja cukup)</strong>. Jadi pilihan tepat adalah <strong>C</strong>.'
+            },
+            {
+                id: 13,
+                type: 'single',
+                topic: 'Daerah Hasil pada Domain Terbatas',
+                source: 'Rujukan Hal. 139 No. 12',
+                prompt: 'Diketahui $f(x) = -2x^2 + 12x + 14$ dengan domain $\\{x \\mid -2 \\le x \\le 5,\\; x \\in \\mathbb{R}\\}$. Daerah hasil fungsi tersebut adalah...',
+                options: [
+                    { key: 'A', label: '$\\{y \\mid -18 \\le y \\le 30,\\; y \\in \\mathbb{R}\\}$' },
+                    { key: 'B', label: '$\\{y \\mid -18 \\le y \\le 32,\\; y \\in \\mathbb{R}\\}$' },
+                    { key: 'C', label: '$\\{y \\mid 0 \\le y \\le 32,\\; y \\in \\mathbb{R}\\}$' },
+                    { key: 'D', label: '$\\{y \\mid -20 \\le y \\le 32,\\; y \\in \\mathbb{R}\\}$' }
+                ],
+                correct: 'B',
+                explanation: '<strong>Langkah 1 (Titik puncak):</strong> Sumbu simetri $x_P = -\\dfrac{12}{2(-2)} = 3$ berada pada interval $[-2, 5]$. Nilai maksimumnya adalah $f(3) = -2(3)^2 + 12(3) + 14 = -18 + 36 + 14 = 32$.<br><strong>Langkah 2 (Ujung interval):</strong> Hitung nilai fungsi di batas domain:<br>$f(-2) = -2(-2)^2 + 12(-2) + 14 = -8 - 24 + 14 = -18$<br>$f(5) = -2(5)^2 + 12(5) + 14 = -50 + 60 + 14 = 24$<br><strong>Langkah 3:</strong> Nilai minimum pada domain adalah $-18$ dan maksimumnya $32$, sehingga daerah hasilnya <strong>$\\{y \\mid -18 \\le y \\le 32,\\; y \\in \\mathbb{R}\\}$</strong>.'
+            },
+            {
+                id: 14,
+                type: 'match',
+                topic: 'Mencocokkan Hubungan P dan Q',
+                source: 'Rujukan Hal. 149 No. 17',
+                prompt: 'Tinjau parabola $y = -x^2 + 4$ (memiliki $a = -1, b = 0, c = 4$). Cocokkan perbandingan berikut ke <strong>Benar</strong> atau <strong>Salah</strong>!',
+                pairs: [
+                    { id: 'pq1', statement: 'Nilai $a + b + c = 3$ lebih kecil daripada $Q = 5$ ($P < Q$).', answer: 'Benar' },
+                    { id: 'pq2', statement: 'Nilai maksimum parabola adalah $y = 4$.', answer: 'Benar' },
+                    { id: 'pq3', statement: 'Parabola memotong sumbu-$X$ di $(-4, 0)$ dan $(4, 0)$.', answer: 'Salah' },
+                    { id: 'pq4', statement: 'Sumbu simetri parabola tersebut adalah $x = 0$.', answer: 'Benar' }
+                ],
+                explanation: '<strong>Langkah 1:</strong> Pada $y = -x^2 + 4$, diperoleh $a = -1,\\; b = 0,\\; c = 4$, sehingga $a + b + c = -1 + 0 + 4 = 3 < 5$ <strong>(pq1 Benar)</strong>.<br><strong>Langkah 2:</strong> Puncak berada di $(0, 4)$, sehingga nilai maksimumnya $4$ dan sumbu simetrinya $x = 0$ <strong>(pq2 dan pq4 Benar)</strong>.<br><strong>Langkah 3:</strong> Titik potong sumbu-$X$ diperoleh dari $-x^2 + 4 = 0 \\iff x^2 = 4 \\iff x = \\pm 2$, yaitu $(-2, 0)$ dan $(2, 0)$ <strong>(pq3 Salah)</strong>.'
+            },
+            {
+                id: 15,
+                type: 'single',
+                topic: 'Menyusun Persamaan dari Puncak',
+                source: 'Rujukan Hal. 130 No. 1',
+                prompt: 'Suatu parabola dengan persamaan $y = (x + p)^2 + q$ mempunyai titik balik $(-2, 5)$. Nilai dari $p + q$ adalah...',
+                options: [
+                    { key: 'A', label: '$3$' },
+                    { key: 'B', label: '$-3$' },
+                    { key: 'C', label: '$7$' },
+                    { key: 'D', label: '$9$' }
+                ],
+                correct: 'C',
+                explanation: '<strong>Langkah 1:</strong> Bentuk puncak baku adalah $y = (x - h)^2 + k$ dengan titik balik $(h, k)$.<br><strong>Langkah 2:</strong> Samakan $y = (x + p)^2 + q = (x - (-p))^2 + q$ dengan titik balik $(-2, 5)$, sehingga $-p = -2 \\iff p = 2$ dan $q = 5$.<br><strong>Langkah 3:</strong> Hitung $p + q = 2 + 5 = \\mathbf{7}$.'
+            },
+            {
+                id: 16,
+                type: 'multi',
+                topic: 'Identitas Simetri Akar (Vieta)',
+                source: 'Rujukan Hal. 137 No. 2',
+                prompt: 'Jika $x_1$ dan $x_2$ adalah akar-akar dari $x^2 - 6x + 4 = 0$, pilih <strong>semua ekspresi yang bernilai tepat</strong>!',
+                options: [
+                    { key: 'A', label: '$x_1 + x_2 = 6$' },
+                    { key: 'B', label: '$x_1 \\cdot x_2 = 4$' },
+                    { key: 'C', label: '$x_1^2 + x_2^2 = 28$' },
+                    { key: 'D', label: '$\\frac{1}{x_1} + \\frac{1}{x_2} = \\frac{3}{2}$' }
+                ],
+                correct: ['A', 'B', 'C', 'D'],
+                explanation: '<strong>Langkah 1:</strong> Dari $x^2 - 6x + 4 = 0$, diperoleh $x_1 + x_2 = -\\dfrac{-6}{1} = 6$ <strong>(A benar)</strong> dan $x_1 \\cdot x_2 = \\dfrac{4}{1} = 4$ <strong>(B benar)</strong>.<br><strong>Langkah 2:</strong> Hitung $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1x_2 = 6^2 - 2(4) = 36 - 8 = 28$ <strong>(C benar)</strong>.<br><strong>Langkah 3:</strong> Hitung $\\dfrac{1}{x_1} + \\dfrac{1}{x_2} = \\dfrac{x_1 + x_2}{x_1x_2} = \\dfrac{6}{4} = \\dfrac{3}{2}$ <strong>(D benar)</strong>.'
+            },
+            {
+                id: 17,
+                type: 'single',
+                topic: 'Menyusun Fungsi dari Tiga Titik',
+                source: 'Rujukan Hal. 131 No. 7',
+                prompt: 'Grafik fungsi $y = ax^2 + bx + c$ melalui titik $(-1, -12)$, $(1, -10)$, dan $(4, 8)$. Nilai dari $a + b + c$ adalah...',
+                options: [
+                    { key: 'A', label: '$-12$' },
+                    { key: 'B', label: '$-10$' },
+                    { key: 'C', label: '$8$' },
+                    { key: 'D', label: '$10$' }
+                ],
+                correct: 'B',
+                explanation: '<strong>Langkah 1:</strong> Nilai fungsi pada $x = 1$ adalah $f(1) = a(1)^2 + b(1) + c = a + b + c$.<br><strong>Langkah 2:</strong> Karena grafik melalui titik $(1, -10)$, maka nilai $y$ ketika $x = 1$ sama dengan $-10$.<br><strong>Langkah 3:</strong> Jadi $a + b + c = \\mathbf{-10}$.'
+            },
+            {
+                id: 18,
+                type: 'single',
+                topic: 'Pilihan Jawaban Berbentuk Grafik',
+                source: 'Rujukan Hal. 131 No. 6',
+                prompt: 'Grafik fungsi kuadrat yang terbuka ke bawah dan memotong sumbu-$X$ di $x_1 = 1$ serta $x_2 = 5$ dengan titik puncak $(3, 4)$ ditunjukkan oleh...',
+                options: [
+                    { key: 'A', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik A</span>' + makeParabolaSvg('up_pos_c', 'Potong (-4,0), (2,0)') + '</div>' },
+                    { key: 'B', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik B</span>' + makeParabolaSvg('up_tangent', 'Menyinggung di (1,0)') + '</div>' },
+                    { key: 'C', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik C</span>' + makeParabolaSvg('down_peak_1_5', 'Potong (1,0), (5,0), P(3,4)') + '</div>' },
+                    { key: 'D', label: '<div class="flex items-center gap-3"><span class="font-bold">Grafik D</span>' + makeParabolaSvg('down_vertex_y', 'Puncak (0,4), Potong (±2,0)') + '</div>' }
+                ],
+                correct: 'C',
+                explanation: '<strong>Langkah 1:</strong> Kurva terbuka ke bawah ($a < 0$) dan memotong sumbu-$X$ di $x = 1$ serta $x = 5$.<br><strong>Langkah 2:</strong> Sumbu simetri terletak di tengah akar: $x_P = \\dfrac{1 + 5}{2} = 3$, dengan titik puncak $(3, 4)$. Seluruh unsur ini sesuai dengan <strong>Grafik C</strong>.'
+            },
+            {
+                id: 19,
+                type: 'match',
+                topic: 'Mencocokkan Domain & Sifat Fungsi',
+                source: 'Konsep Fungsi, Domain & Pemetaan',
+                prompt: 'Cocokkan setiap pernyataan mengenai fungsi berikut ke <strong>Benar</strong> atau <strong>Salah</strong>!',
+                pairs: [
+                    { id: 'df1', statement: 'Domain alami dari $g(x) = \\sqrt{2x - 6}$ adalah $x \\ge 3$.', answer: 'Benar' },
+                    { id: 'df2', statement: 'Jika suatu garis vertikal memotong kurva di dua titik, kurva tersebut tetap merupakan fungsi.', answer: 'Salah' },
+                    { id: 'df3', statement: 'Fungsi bijektif adalah fungsi yang bersifat injektif sekaligus surjektif.', answer: 'Benar' },
+                    { id: 'df4', statement: 'Pada fungsi sepotong-sepotong, aturan yang dipakai bergantung pada interval nilai $x$.', answer: 'Benar' }
+                ],
+                explanation: '<strong>Langkah 1:</strong> Akar genap terdefinisi di bilangan real jika $2x - 6 \\ge 0 \\iff x \\ge 3$ <strong>(df1 Benar)</strong>.<br><strong>Langkah 2:</strong> Uji garis vertikal mensyaratkan setiap $x$ pada domain dipetakan ke paling banyak satu $y$ <strong>(df2 Salah)</strong>.<br><strong>Langkah 3:</strong> Fungsi bijektif memenuhi sifat injektif dan surjektif <strong>(df3 Benar)</strong>, sedangkan fungsi sepotong-sepotong memakai aturan berbeda sesuai interval $x$ <strong>(df4 Benar)</strong>.'
+            },
+            {
+                id: 20,
+                type: 'single',
+                topic: 'Menyusun PK Baru dari Transformasi Akar',
+                source: 'Rujukan Hal. 148 No. 13',
+                prompt: 'Jika $x_1$ dan $x_2$ akar dari $x^2 - 4x - 5 = 0$, persamaan kuadrat baru yang akarnya $(x_1 + 2)$ dan $(x_2 + 2)$ adalah...',
+                options: [
+                    { key: 'A', label: '$x^2 + 8x + 7 = 0$' },
+                    { key: 'B', label: '$x^2 - 8x - 7 = 0$' },
+                    { key: 'C', label: '$x^2 - 4x + 7 = 0$' },
+                    { key: 'D', label: '$x^2 - 8x + 7 = 0$' }
+                ],
+                correct: 'D',
+                explanation: '<strong>Langkah 1:</strong> Dari $x^2 - 4x - 5 = 0$, diperoleh $x_1 + x_2 = 4$ dan $x_1x_2 = -5$.<br><strong>Langkah 2:</strong> Misalkan $\\alpha = x_1 + 2$ dan $\\beta = x_2 + 2$:<br>$$\\alpha + \\beta = (x_1 + x_2) + 4 = 4 + 4 = 8$$<br>$$\\alpha\\beta = x_1x_2 + 2(x_1 + x_2) + 4 = -5 + 2(4) + 4 = 7$$<br><strong>Langkah 3:</strong> Susun persamaan baru $x^2 - (\\alpha + \\beta)x + \\alpha\\beta = 0$, diperoleh <strong>$x^2 - 8x + 7 = 0$</strong>.'
+            },
+            {
+                id: 21,
+                type: 'multi',
+                topic: 'Optimasi Lahan & Pagar',
+                source: 'Rujukan Hal. 130 & Hal. 141 No. 20',
+                prompt: 'Sebuah lahan persegi panjang di tepi sungai dipagari tiga sisi dengan total panjang pagar $200\\text{ m}$ (lebar tegak lurus sungai $= x$, panjang sejajar sungai $= 200 - 2x$). Pilih <strong>semua pernyataan yang benar</strong>!',
+                options: [
+                    { key: 'A', label: 'Fungsi luas lahan dalam $x$ adalah $L(x) = 200x - 2x^2$' },
+                    { key: 'B', label: 'Luas maksimum tercapai ketika lebar $x = 50\\text{ m}$ dan panjang $= 100\\text{ m}$' },
+                    { key: 'C', label: 'Luas maksimum lahan tersebut adalah $5.000\\text{ m}^2$' },
+                    { key: 'D', label: 'Luas maksimum lahan tersebut adalah $10.000\\text{ m}^2$' }
+                ],
+                correct: ['A', 'B', 'C'],
+                explanation: '<strong>Langkah 1:</strong> Luas lahan dinyatakan sebagai $L(x) = x(200 - 2x) = 200x - 2x^2$ <strong>(A benar)</strong>.<br><strong>Langkah 2:</strong> Absis puncak adalah $x = -\\dfrac{200}{2(-2)} = 50\\text{ m}$, sehingga panjang sejajar sungai adalah $200 - 2(50) = 100\\text{ m}$ <strong>(B benar)</strong>.<br><strong>Langkah 3:</strong> Luas maksimumnya adalah $50 \\times 100 = 5.000\\text{ m}^2$ <strong>(C benar)</strong>.'
+            },
+            {
+                id: 22,
+                type: 'single',
+                topic: 'Kecukupan Pernyataan (1) & (2)',
+                source: 'Rujukan Hal. 139 No. 13',
+                prompt: 'Diketahui parabola $y = ax^2 + bx + c$. Bagaimana persamaan sumbu simetrinya? Tentukan kecukupan pernyataan:<br>(1) Parabola melalui titik $A(-4, 0)$ dan $B(8, 0)$<br>(2) Parabola melalui titik $P(1, 12)$ dan $Q(3, 0)$',
+                options: [
+                    { key: 'A', label: 'Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup' },
+                    { key: 'B', label: 'Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup' },
+                    { key: 'C', label: 'Dua pernyataan bersama-sama cukup, tetapi satu pernyataan saja tidak cukup' },
+                    { key: 'D', label: 'Pernyataan (1) saja cukup atau pernyataan (2) saja cukup' }
+                ],
+                correct: 'B',
+                explanation: '<strong>Langkah 1 (Pernyataan 1):</strong> Titik $A(-4, 0)$ dan $B(8, 0)$ memiliki ordinat $y = 0$ yang sama, sehingga sumbu simetrinya berada di tengah-tengah kedua absis: $x = \\dfrac{-4 + 8}{2} = 2$ <strong>(1 saja cukup)</strong>.<br><strong>Langkah 2 (Pernyataan 2):</strong> Dua titik $P(1, 12)$ dan $Q(3, 0)$ dengan nilai $y$ berbeda belum cukup menentukan persamaan sumbu simetri secara tunggal.'
+            },
+            {
+                id: 23,
+                type: 'single',
+                topic: 'Syarat Menyinggung Sumbu-X',
+                source: 'Diskriminan Nol ($D = 0$)',
+                prompt: 'Agar grafik fungsi kuadrat $y = mx^2 + (2m + 1)x + (m + 2)$ menyinggung sumbu-$X$, nilai $m$ yang memenuhi adalah...',
+                options: [
+                    { key: 'A', label: '$-\\frac{1}{4}$' },
+                    { key: 'B', label: '$4$' },
+                    { key: 'C', label: '$\\frac{1}{4}$' },
+                    { key: 'D', label: '$-4$' }
+                ],
+                correct: 'C',
+                explanation: '<strong>Langkah 1:</strong> Grafik menyinggung sumbu-$X$ jika dan hanya jika diskriminan $D = 0$.<br><strong>Langkah 2:</strong> Substitusikan $a = m$, $b = 2m + 1$, dan $c = m + 2$:<br>$$(2m + 1)^2 - 4(m)(m + 2) = 0$$<br>$$(4m^2 + 4m + 1) - (4m^2 + 8m) = 0$$<br><strong>Langkah 3:</strong> Sederhanakan persamaan:<br>$$-4m + 1 = 0$$<br>$$-4m = -1 \\iff m = \\frac{1}{4}$$'
+            },
+            {
+                id: 24,
+                type: 'match',
+                topic: 'Mencocokkan Kedudukan Kurva (a & D)',
+                source: '6 Sifat Grafik Fungsi Kuadrat',
+                prompt: 'Cocokkan setiap kombinasi nilai $a$ dan diskriminan $D$ berikut dengan sifat grafik yang tepat!',
+                pairs: [
+                    { id: 'kd1', statement: '$a > 0$ dan $D < 0$: seluruh kurva berada di atas sumbu-$X$ (definit positif).', answer: 'Benar' },
+                    { id: 'kd2', statement: '$a < 0$ dan $D = 0$: kurva menyinggung sumbu-$X$ dan memiliki titik balik maksimum.', answer: 'Benar' },
+                    { id: 'kd3', statement: '$a < 0$ dan $D > 0$: kurva tidak memotong sumbu-$X$ sama sekali.', answer: 'Salah' },
+                    { id: 'kd4', statement: '$a > 0$ dan $D > 0$: kurva memotong sumbu-$X$ di dua titik berbeda.', answer: 'Benar' }
+                ],
+                explanation: '<strong>Langkah 1:</strong> Jika $D > 0$, parabola selalu memotong sumbu-$X$ di dua titik real berbeda, baik untuk $a > 0$ <strong>(kd4 Benar)</strong> maupun untuk $a < 0$ <strong>(kd3 Salah)</strong>.<br><strong>Langkah 2:</strong> Jika $D = 0$, kurva menyinggung sumbu-$X$ dan memiliki titik balik maksimum ketika $a < 0$ <strong>(kd2 Benar)</strong>.<br><strong>Langkah 3:</strong> Jika $a > 0$ dan $D < 0$, kurva bersifat definit positif (seluruhnya di atas sumbu-$X$) <strong>(kd1 Benar)</strong>.'
+            },
+            {
+                id: 25,
+                type: 'single',
+                topic: 'Evaluasi Fungsi Sepotong-Sepotong',
+                source: 'Fungsi Sepotong-Sepotong',
+                prompt: 'Diketahui $f(x) = 2x - 3$ untuk $0 < x < 3$, dan $f(x) = x^2 + 5$ untuk $x$ lainnya. Nilai dari $f(2) + f(3)$ adalah...',
+                options: [
+                    { key: 'A', label: '$14$' },
+                    { key: 'B', label: '$15$' },
+                    { key: 'C', label: '$13$' },
+                    { key: 'D', label: '$16$' }
+                ],
+                correct: 'B',
+                explanation: '<strong>Langkah 1:</strong> Untuk $x = 2$, memenuhi interval $0 < 2 < 3$, sehingga $f(2) = 2(2) - 3 = 1$.<br><strong>Langkah 2:</strong> Untuk $x = 3$, tidak masuk interval $0 < x < 3$, sehingga menggunakan aturan kedua: $f(3) = 3^2 + 5 = 14$.<br><strong>Langkah 3:</strong> Jumlahkan keduanya: $f(2) + f(3) = 1 + 14 = \\mathbf{15}$.'
+            },
+            {
+                id: 26,
+                type: 'multi',
+                topic: 'Analisis Titik Puncak & Nilai Ekstrem',
+                source: 'Sumbu Simetri & Titik Balik',
+                prompt: 'Untuk fungsi kuadrat $f(x) = x^2 - 2x - 8$, pilih <strong>semua pernyataan yang benar</strong>!',
+                options: [
+                    { key: 'A', label: 'Persamaan sumbu simetrinya adalah $x = 1$' },
+                    { key: 'B', label: 'Koordinat titik balik minimumnya adalah $(1, -9)$' },
+                    { key: 'C', label: 'Titik potong dengan sumbu-$Y$ adalah $(0, -8)$' },
+                    { key: 'D', label: 'Grafik terbuka ke atas karena koefisien $a = 1 > 0$' }
+                ],
+                correct: ['A', 'B', 'C', 'D'],
+                explanation: '<strong>Langkah 1:</strong> Pada $f(x) = x^2 - 2x - 8$, sumbu simetri adalah $x_P = -\\dfrac{-2}{2(1)} = 1$ <strong>(A benar)</strong>.<br><strong>Langkah 2:</strong> Nilai minimumnya $y_P = f(1) = 1^2 - 2(1) - 8 = -9$, sehingga titik baliknya $(1, -9)$ <strong>(B benar)</strong>.<br><strong>Langkah 3:</strong> Substitusi $x = 0$ memberi titik potong sumbu-$Y$ di $(0, -8)$ <strong>(C benar)</strong>, dan karena $a = 1 > 0$ kurva terbuka ke atas <strong>(D benar)</strong>.'
+            },
+            {
+                id: 27,
+                type: 'single',
+                topic: 'Optimasi Pendapatan Tarif Bus',
+                source: 'Pemodelan Pendapatan Kuadratik',
+                prompt: 'Pendapatan harian bus dirumuskan sebagai $f(x) = -400.000x^2 + 2.400.000x + 16.000.000$, dengan $x$ menyatakan kelipatan kenaikan tarif Rp500. Pendapatan maksimum harian adalah...',
+                options: [
+                    { key: 'A', label: '$\\text{Rp}18.400.000,00$' },
+                    { key: 'B', label: '$\\text{Rp}16.000.000,00$' },
+                    { key: 'C', label: '$\\text{Rp}20.400.000,00$' },
+                    { key: 'D', label: '$\\text{Rp}19.600.000,00$' }
+                ],
+                correct: 'D',
+                explanation: '<strong>Langkah 1:</strong> Identifikasi $a = -400.000$ dan $b = 2.400.000$.<br><strong>Langkah 2:</strong> Tentukan nilai $x$ saat pendapatan maksimum:<br>$$x_{\\text{maks}} = -\\frac{2.400.000}{2(-400.000)} = \\frac{2.400.000}{800.000} = 3$$<br><strong>Langkah 3:</strong> Substitusikan $x = 3$ ke fungsi pendapatan:<br>$$f(3) = -400.000(9) + 2.400.000(3) + 16.000.000$$<br>$$f(3) = -3.600.000 + 7.200.000 + 16.000.000 = \\mathbf{\\text{Rp}19.600.000,00}$$'
+            },
+            {
+                id: 28,
+                type: 'single',
+                topic: 'Kecukupan Pernyataan (1) & (2)',
+                source: 'Rujukan Hal. 148 No. 14',
+                prompt: 'Pada persamaan kuadrat $px^2 - 6x + 8 = 0$ ($p \\neq 0$), tentukan apakah informasi berikut cukup untuk menentukan hasil kali akar $x_1 \\cdot x_2 = \\dfrac{8}{p}$:<br>(1) $p = 1$<br>(2) $x_1 + x_2 = 6$',
+                options: [
+                    { key: 'A', label: 'Pernyataan (1) saja cukup, tetapi pernyataan (2) saja tidak cukup' },
+                    { key: 'B', label: 'Pernyataan (2) saja cukup, tetapi pernyataan (1) saja tidak cukup' },
+                    { key: 'C', label: 'Dua pernyataan bersama-sama cukup, tetapi satu pernyataan saja tidak cukup' },
+                    { key: 'D', label: 'Pernyataan (1) saja cukup atau pernyataan (2) saja cukup' }
+                ],
+                correct: 'D',
+                explanation: '<strong>Langkah 1 (Pernyataan 1):</strong> Jika $p = 1$, maka hasil kali akar $\\dfrac{8}{p} = \\dfrac{8}{1} = 8$ <strong>(1 saja cukup)</strong>.<br><strong>Langkah 2 (Pernyataan 2):</strong> Jumlah akar adalah $x_1 + x_2 = -\\dfrac{-6}{p} = \\dfrac{6}{p} = 6$, sehingga $p = 1$ dan hasil kali akarnya juga $\\dfrac{8}{1} = 8$ <strong>(2 saja cukup)</strong>. Oleh karena itu, jawabannya adalah <strong>D</strong>.'
+            },
+            {
+                id: 29,
+                type: 'match',
+                topic: 'Mencocokkan Biaya & Luas Ekstrem',
+                source: 'Aplikasi Nilai Maksimum & Minimum',
+                prompt: 'Cocokkan setiap pernyataan berikut terkait masalah nilai ekstrem ke <strong>Benar</strong> atau <strong>Salah</strong>!',
+                pairs: [
+                    { id: 'be1', statement: 'Biaya produksi $B(x) = x^2 - 12x + 50$ (puluhan ribu rupiah) mencapai minimum di $x = 6$ unit.', answer: 'Benar' },
+                    { id: 'be2', statement: 'Biaya minimum dari $B(x) = x^2 - 12x + 50$ adalah $14$ puluhan ribu rupiah ($\\text{Rp}140.000,00$).', answer: 'Benar' },
+                    { id: 'be3', statement: 'Kebun persegi panjang berpagar keliling $40\\text{ m}$ memiliki luas maksimum $400\\text{ m}^2$.', answer: 'Salah' },
+                    { id: 'be4', statement: 'Nilai ekstrem fungsi kuadrat selalu terletak pada sumbu simetri $x = -\\frac{b}{2a}$.', answer: 'Benar' }
+                ],
+                explanation: '<strong>Langkah 1:</strong> Pada $B(x) = x^2 - 12x + 50$, absis minimumnya $x_{\\min} = -\\dfrac{-12}{2(1)} = 6$ unit <strong>(be1 Benar)</strong>, dan $B(6) = 36 - 72 + 50 = 14$ puluhan ribu rupiah $= \\text{Rp}140.000,00$ <strong>(be2 Benar)</strong>.<br><strong>Langkah 2:</strong> Kebun berkeliling $40\\text{ m}$ memenuhi $p + l = 20$, sehingga luas maksimumnya $10 \\times 10 = 100\\text{ m}^2$ (bukan $400\\text{ m}^2$, jadi <strong>be3 Salah</strong>). Nilai ekstrem selalu terletak pada sumbu simetri $x = -\\dfrac{b}{2a}$ <strong>(be4 Benar)</strong>.'
+            },
+            {
+                id: 30,
+                type: 'multi',
+                topic: 'Menyusun Persamaan Kuadrat Baru',
+                source: 'Transformasi & Akar Kebalikan',
+                prompt: 'Diketahui akar-akar dari $2x^2 + 6x - 3 = 0$ adalah $x_1$ dan $x_2$. Pilih <strong>semua pernyataan yang benar</strong>!',
+                options: [
+                    { key: 'A', label: 'Jumlah akar awalnya adalah $x_1 + x_2 = -3$' },
+                    { key: 'B', label: 'Hasil kali akar awalnya adalah $x_1 \\cdot x_2 = -\\frac{3}{2}$' },
+                    { key: 'C', label: 'Persamaan kuadrat yang akarnya berkebalikan ($\\frac{1}{x_1}, \\frac{1}{x_2}$) adalah $3x^2 - 6x - 2 = 0$' },
+                    { key: 'D', label: 'Jumlah akar yang berkebalikan ($\\frac{1}{x_1} + \\frac{1}{x_2}$) adalah $2$' }
+                ],
+                correct: ['A', 'B', 'C', 'D'],
+                explanation: '<strong>Langkah 1:</strong> Dari $2x^2 + 6x - 3 = 0$, diperoleh $x_1 + x_2 = -\\dfrac{6}{2} = -3$ <strong>(A benar)</strong> dan $x_1 \\cdot x_2 = -\\dfrac{3}{2}$ <strong>(B benar)</strong>.<br><strong>Langkah 2:</strong> Jumlah akar kebalikan adalah $\\dfrac{1}{x_1} + \\dfrac{1}{x_2} = \\dfrac{x_1 + x_2}{x_1x_2} = \\dfrac{-3}{-3/2} = 2$ <strong>(D benar)</strong>, dan hasil kalinya $\\dfrac{1}{x_1x_2} = -\\dfrac{2}{3}$.<br><strong>Langkah 3:</strong> Persamaan kuadrat barunya adalah $x^2 - 2x - \\dfrac{2}{3} = 0$; kalikan kedua ruas dengan $3$ menjadi <strong>$3x^2 - 6x - 2 = 0$</strong> <strong>(C benar)</strong>.'
+            }
+        ];
+
+        // State aplikasi yang disimpan ke localStorage
+        let state = loadState();
+        let currentIndex = state.currentIndex || 0;
+
+        /**
+         * Memuat state tersimpan dari localStorage secara aman.
+         */
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    return { answers: {}, drafts: {}, currentIndex: 0 };
+                }
+                const parsed = JSON.parse(raw);
+                return {
+                    answers: parsed && typeof parsed.answers === 'object' ? parsed.answers : {},
+                    drafts: parsed && typeof parsed.drafts === 'object' ? parsed.drafts : {},
+                    currentIndex: typeof parsed.currentIndex === 'number' && parsed.currentIndex >= 0 && parsed.currentIndex < questions.length
+                        ? parsed.currentIndex
+                        : 0
+                };
+            } catch (err) {
+                console.warn('Gagal membaca localStorage:', err);
+                return { answers: {}, drafts: {}, currentIndex: 0 };
+            }
+        }
+
+        /**
+         * Menyimpan state ke localStorage agar aman saat reload atau koneksi terputus.
+         */
+        function saveState() {
+            try {
+                state.currentIndex = currentIndex;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                const badge = document.getElementById('saveBadge');
+                if (badge) {
+                    badge.innerHTML = '<i class="fa-solid fa-cloud-check text-emerald-300"></i><span>Tersimpan Otomatis</span>';
+                }
+            } catch (err) {
+                console.warn('Gagal menyimpan ke localStorage:', err);
+            }
+        }
+
+        /**
+         * Merender ekspresi matematika KaTeX pada elemen target secara menyeluruh.
+         */
+        function renderMath(root = document.body) {
+            try {
+                if (typeof renderMathInElement === 'function') {
+                    renderMathInElement(root, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false }
+                        ],
+                        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+                        throwOnError: false
+                    });
+                }
+            } catch (err) {
+                console.error('Error renderMath:', err);
+            }
+        }
+
+        /**
+         * Mengecek apakah jawaban pengguna pada soal tipe apa pun sudah benar.
+         */
+        function isAnswerCorrect(q, ans) {
+            if (!ans) return false;
+            if (q.type === 'single') {
+                return ans === q.correct;
+            }
+            if (q.type === 'multi') {
+                if (!Array.isArray(ans)) return false;
+                const aSorted = [...ans].sort();
+                const cSorted = [...q.correct].sort();
+                return aSorted.length === cSorted.length && aSorted.every((val, idx) => val === cSorted[idx]);
+            }
+            if (q.type === 'match') {
+                if (typeof ans !== 'object') return false;
+                return q.pairs.every(p => ans[p.id] === p.answer);
+            }
+            return false;
+        }
+
+        /**
+         * Merender seluruh tampilan soal aktif, pilihan jawaban, umpan balik, dan navigasi.
+         */
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            if (!q) return;
+
+            const savedAns = state.answers[q.id] || null;
+            const isAnswered = savedAns !== null;
+            const correctNow = isAnswered && isAnswerCorrect(q, savedAns);
+
+            let typeLabel = 'Pilihan Tunggal';
+            if (q.type === 'multi') typeLabel = 'Multi-Jawaban (Centang ≥ 1)';
+            if (q.type === 'match') typeLabel = 'Mencocokkan (Benar / Salah)';
+
+            document.getElementById('qBadgeNumber').textContent = `Soal ${q.id} dari ${questions.length}`;
+            document.getElementById('qTopicTag').textContent = `${q.topic} • ${typeLabel}`;
+            document.getElementById('qSourceText').textContent = q.source;
+            document.getElementById('qPrompt').innerHTML = `<p>${q.prompt}</p>`;
+
+            // Diagram SVG soal bila ada
+            const diagramEl = document.getElementById('qDiagramContainer');
+            if (q.diagram) {
+                diagramEl.classList.remove('hidden');
+                diagramEl.innerHTML = q.diagram;
+            } else {
+                diagramEl.classList.add('hidden');
+                diagramEl.innerHTML = '';
+            }
+
+            const optionsContainer = document.getElementById('qOptions');
+            const actionBar = document.getElementById('qActionBar');
+            optionsContainer.innerHTML = '';
+
+            if (q.type === 'single') {
+                actionBar.classList.add('hidden');
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => selectSingleAnswer(q.id, opt.key);
+
+                    let btnClass = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-center gap-3 cursor-pointer ';
+                    if (!isAnswered) {
+                        btnClass += 'border-slate-200 bg-slate-50/60 hover:bg-indigo-50/70 hover:border-indigo-300 text-slate-800';
+                    } else if (opt.key === q.correct) {
+                        btnClass += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold ring-2 ring-emerald-200';
+                    } else if (opt.key === savedAns) {
+                        btnClass += 'border-rose-500 bg-rose-50 text-rose-950 font-semibold ring-2 ring-rose-200';
+                    } else {
+                        btnClass += 'border-slate-200 bg-white text-slate-500 opacity-75';
+                    }
+
+                    btn.className = btnClass;
+                    let statusIcon = '';
+                    if (isAnswered) {
+                        if (opt.key === q.correct) {
+                            statusIcon = '<i class="fa-solid fa-circle-check text-emerald-600 text-base ml-auto shrink-0"></i>';
+                        } else if (opt.key === savedAns) {
+                            statusIcon = '<i class="fa-solid fa-circle-xmark text-rose-600 text-base ml-auto shrink-0"></i>';
+                        }
+                    }
+
+                    btn.innerHTML = `
+                        <span class="w-7 h-7 rounded-lg ${isAnswered && opt.key === q.correct ? 'bg-emerald-600 text-white' : (isAnswered && opt.key === savedAns ? 'bg-rose-600 text-white' : 'bg-white border border-slate-300 text-slate-700')} font-display font-bold text-xs flex items-center justify-center shrink-0">
+                            ${opt.key}
+                        </span>
+                        <span class="text-xs sm:text-sm leading-relaxed flex-grow">${opt.label}</span>
+                        ${statusIcon}
+                    `;
+                    optionsContainer.appendChild(btn);
+                });
+            } else if (q.type === 'multi') {
+                actionBar.classList.remove('hidden');
+                const draftArr = Array.isArray(state.drafts[q.id])
+                    ? state.drafts[q.id]
+                    : (Array.isArray(savedAns) ? savedAns : []);
+
+                q.options.forEach(opt => {
+                    const checked = draftArr.includes(opt.key);
+                    const isRightOpt = q.correct.includes(opt.key);
+
+                    const row = document.createElement('button');
+                    row.type = 'button';
+                    row.onclick = () => toggleMultiDraft(q.id, opt.key);
+
+                    let cls = 'w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-center gap-3 cursor-pointer ';
+                    if (isAnswered) {
+                        if (isRightOpt && checked) {
+                            cls += 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                        } else if (checked && !isRightOpt) {
+                            cls += 'border-rose-500 bg-rose-50 text-rose-950 font-semibold';
+                        } else if (isRightOpt && !checked) {
+                            cls += 'border-amber-400 bg-amber-50/70 text-amber-950';
+                        } else {
+                            cls += 'border-slate-200 bg-white text-slate-500';
+                        }
+                    } else {
+                        cls += checked
+                            ? 'border-indigo-500 bg-indigo-50 text-indigo-950 font-semibold ring-2 ring-indigo-200'
+                            : 'border-slate-200 bg-slate-50/60 hover:bg-indigo-50/60 text-slate-800';
+                    }
+
+                    row.className = cls;
+                    row.innerHTML = `
+                        <span class="w-6 h-6 rounded-md border ${checked ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-300 text-transparent'} flex items-center justify-center text-xs shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span class="font-display font-bold text-xs text-slate-600">${opt.key}.</span>
+                        <span class="text-xs sm:text-sm leading-relaxed flex-grow">${opt.label}</span>
+                        ${isAnswered && isRightOpt ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 shrink-0">Benar</span>' : ''}
+                    `;
+                    optionsContainer.appendChild(row);
+                });
+            } else if (q.type === 'match') {
+                actionBar.classList.remove('hidden');
+                const draftObj = (state.drafts[q.id] && typeof state.drafts[q.id] === 'object')
+                    ? state.drafts[q.id]
+                    : ((savedAns && typeof savedAns === 'object') ? savedAns : {});
+
+                q.pairs.forEach(pair => {
+                    const selectedVal = draftObj[pair.id] || null;
+                    const pairCorrect = isAnswered && selectedVal === pair.answer;
+
+                    const card = document.createElement('div');
+                    card.className = `p-4 rounded-2xl border ${isAnswered ? (pairCorrect ? 'border-emerald-300 bg-emerald-50/50' : 'border-rose-300 bg-rose-50/50') : 'border-slate-200 bg-slate-50/60'} flex flex-col sm:flex-row sm:items-center justify-between gap-3`;
+
+                    const leftDiv = document.createElement('div');
+                    leftDiv.className = 'text-xs sm:text-sm text-slate-800 font-medium leading-relaxed';
+                    leftDiv.textContent = pair.statement;
+
+                    const rightDiv = document.createElement('div');
+                    rightDiv.className = 'flex items-center gap-2 shrink-0';
+
+                    ['Benar', 'Salah'].forEach(choice => {
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.onclick = () => setMatchDraft(q.id, pair.id, choice);
+
+                        let bCls = 'px-3.5 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer ';
+                        if (selectedVal === choice) {
+                            bCls += 'bg-indigo-600 border-indigo-600 text-white shadow-2xs';
+                        } else {
+                            bCls += 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100';
+                        }
+                        b.className = bCls;
+                        b.textContent = choice;
+                        rightDiv.appendChild(b);
+                    });
+
+                    card.appendChild(leftDiv);
+                    card.appendChild(rightDiv);
+                    optionsContainer.appendChild(card);
+                });
+            }
+
+            // Umpan balik Benar / Salah langsung setelah dijawab
+            const feedbackBox = document.getElementById('qFeedbackBox');
+            if (isAnswered) {
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+                if (correctNow) {
+                    feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+                    feedbackBox.innerHTML = `
+                        <div class="font-extrabold flex items-center gap-2 text-emerald-800">
+                            <i class="fa-solid fa-circle-check text-base"></i>
+                            <span>BENAR! Jawaban Anda tepat.</span>
+                        </div>
+                        <div class="text-slate-700 leading-relaxed space-y-1">${q.explanation}</div>
+                    `;
+                } else {
+                    let keySummary = '';
+                    if (q.type === 'single') keySummary = `Kunci: ${q.correct}.`;
+                    else if (q.type === 'multi') keySummary = `Kunci pilihan benar: ${q.correct.join(', ')}.`;
+                    else if (q.type === 'match') keySummary = `Kunci: ${q.pairs.map(p => p.answer).join(' - ')}.`;
+
+                    feedbackBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+                    feedbackBox.innerHTML = `
+                        <div class="font-extrabold flex items-center gap-2 text-rose-800">
+                            <i class="fa-solid fa-circle-xmark text-base"></i>
+                            <span>SALAH. Jawaban Anda belum lengkap/tepat — ${keySummary}</span>
+                        </div>
+                        <div class="text-slate-700 leading-relaxed space-y-1">${q.explanation}</div>
+                    `;
+                }
+            } else {
+                feedbackBox.classList.add('hidden');
+                feedbackBox.innerHTML = '';
+            }
+
+            document.getElementById('btnPrev').disabled = currentIndex === 0;
+            document.getElementById('btnNext').disabled = currentIndex === questions.length - 1;
+
+            renderNavigationGrid();
+            updateStats();
+            renderMath(document.getElementById('questionCardSection'));
+        }
+
+        /**
+         * Menyimpan jawaban pilihan tunggal secara langsung.
+         */
+        function selectSingleAnswer(questionId, optionKey) {
+            state.answers[questionId] = optionKey;
+            saveState();
+            renderQuestion();
+            if (!document.getElementById('summarySection').classList.contains('hidden')) {
+                renderSummary();
+            }
+        }
+
+        /**
+         * Mengubah pilihan draf pada soal multi-jawaban dan menyimpannya ke localStorage.
+         */
+        function toggleMultiDraft(questionId, optionKey) {
+            const currentDraft = Array.isArray(state.drafts[questionId])
+                ? [...state.drafts[questionId]]
+                : (Array.isArray(state.answers[questionId]) ? [...state.answers[questionId]] : []);
+
+            const idx = currentDraft.indexOf(optionKey);
+            if (idx >= 0) {
+                currentDraft.splice(idx, 1);
+            } else {
+                currentDraft.push(optionKey);
+            }
+            state.drafts[questionId] = currentDraft;
+            saveState();
+            renderQuestion();
+        }
+
+        /**
+         * Menyimpan draf pasangan mencocokkan ke localStorage.
+         */
+        function setMatchDraft(questionId, pairId, choice) {
+            const currentObj = (state.drafts[questionId] && typeof state.drafts[questionId] === 'object')
+                ? { ...state.drafts[questionId] }
+                : ((state.answers[questionId] && typeof state.answers[questionId] === 'object') ? { ...state.answers[questionId] } : {});
+
+            currentObj[pairId] = choice;
+            state.drafts[questionId] = currentObj;
+            saveState();
+            renderQuestion();
+        }
+
+        /**
+         * Memeriksa dan menyimpan jawaban final untuk soal multi-jawaban atau mencocokkan.
+         */
+        function submitCurrentInteractiveAnswer() {
+            const q = questions[currentIndex];
+            if (!q) return;
+
+            if (q.type === 'multi') {
+                const draftArr = Array.isArray(state.drafts[q.id]) ? state.drafts[q.id] : [];
+                state.answers[q.id] = draftArr;
+            } else if (q.type === 'match') {
+                const draftObj = (state.drafts[q.id] && typeof state.drafts[q.id] === 'object') ? state.drafts[q.id] : {};
+                state.answers[q.id] = draftObj;
+            }
+
+            saveState();
+            renderQuestion();
+            if (!document.getElementById('summarySection').classList.contains('hidden')) {
+                renderSummary();
+            }
+        }
+
+        /**
+         * Berpindah ke nomor soal tertentu (0..29).
+         */
+        function navigateQuestion(index) {
+            if (index < 0 || index >= questions.length) return;
+            currentIndex = index;
+            saveState();
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Melompat ke soal pertama yang belum terjawab.
+         */
+        function jumpToFirstUnanswered() {
+            const idx = questions.findIndex(q => !state.answers[q.id]);
+            if (idx !== -1) {
+                navigateQuestion(idx);
+            } else {
+                toggleSummaryPanel();
+            }
+        }
+
+        /**
+         * Merender grid nomor soal 1 - 30 dengan indikator warna aktif / benar / salah / belum.
+         */
+        function renderNavigationGrid() {
+            const grid = document.getElementById('navGrid');
+            grid.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const userChoice = state.answers[q.id];
+                const isCurrent = idx === currentIndex;
+
+                let cls = 'h-9 rounded-xl font-display font-bold text-xs transition flex items-center justify-center cursor-pointer ';
+                if (isCurrent) {
+                    cls += 'bg-indigo-600 text-white ring-2 ring-indigo-300 shadow-xs';
+                } else if (userChoice) {
+                    if (isAnswerCorrect(q, userChoice)) {
+                        cls += 'bg-emerald-500 hover:bg-emerald-600 text-white';
+                    } else {
+                        cls += 'bg-rose-500 hover:bg-rose-600 text-white';
+                    }
+                } else {
+                    cls += 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200';
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = cls;
+                btn.textContent = `${q.id}`;
+                btn.title = `Soal ${q.id}: ${q.topic}`;
+                btn.onclick = () => navigateQuestion(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        /**
+         * Memperbarui statistik jumlah terjawab, benar, salah, skor, dan progress bar.
+         */
+        function updateStats() {
+            let answered = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            questions.forEach(q => {
+                const ans = state.answers[q.id];
+                if (ans) {
+                    answered++;
+                    if (isAnswerCorrect(q, ans)) correct++;
+                    else wrong++;
+                }
+            });
+
+            const score = Math.round((correct / questions.length) * 100);
+            const pct = Math.round((answered / questions.length) * 100);
+
+            document.getElementById('statAnswered').textContent = `${answered} / ${questions.length}`;
+            document.getElementById('statCorrect').textContent = `${correct}`;
+            document.getElementById('statWrong').textContent = `${wrong}`;
+            document.getElementById('statScore').textContent = `${score}`;
+            document.getElementById('progressPercent').textContent = `${pct}%`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        /**
+         * Menampilkan atau menyembunyikan panel rekap nilai akhir dan analisis topik.
+         */
+        function toggleSummaryPanel() {
+            const sec = document.getElementById('summarySection');
+            sec.classList.toggle('hidden');
+            if (!sec.classList.contains('hidden')) {
+                renderSummary();
+                sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        /**
+         * Menghitung dan merender rekapitulasi nilai akhir serta capaian per topik.
+         */
+        function renderSummary() {
+            let answered = 0;
+            let correct = 0;
+            const topicMap = {};
+
+            questions.forEach(q => {
+                if (!topicMap[q.topic]) {
+                    topicMap[q.topic] = { total: 0, correct: 0 };
+                }
+                topicMap[q.topic].total++;
+
+                const ans = state.answers[q.id];
+                if (ans) {
+                    answered++;
+                    if (isAnswerCorrect(q, ans)) {
+                        correct++;
+                        topicMap[q.topic].correct++;
+                    }
+                }
+            });
+
+            const finalScore = Math.round((correct / questions.length) * 100);
+            const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+            const remaining = questions.length - answered;
+
+            let predicate = 'Perlu Latihan Lebih Lanjut';
+            if (finalScore >= 85) predicate = 'Sangat Baik (Penguasaan Mantap)';
+            else if (finalScore >= 70) predicate = 'Baik (Cukup Menguasai Materi)';
+            else if (finalScore >= 55) predicate = 'Cukup (Tinjau Kembali Konsep Dasar)';
+
+            document.getElementById('finalGrade').textContent = `${finalScore}`;
+            document.getElementById('finalPredicate').textContent = predicate;
+            document.getElementById('accuracyRate').textContent = `${accuracy}%`;
+            document.getElementById('accuracyDetail').textContent = `${correct} benar dari ${answered} terjawab`;
+            document.getElementById('remainingCount').textContent = `${remaining}`;
+
+            const breakdownEl = document.getElementById('topicBreakdown');
+            breakdownEl.innerHTML = '';
+            Object.entries(topicMap).forEach(([topicName, info]) => {
+                const card = document.createElement('div');
+                card.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2';
+                card.innerHTML = `
+                    <span class="font-semibold text-slate-800 text-xs">${topicName}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900 font-bold text-xs shrink-0">${info.correct}/${info.total}</span>
+                `;
+                breakdownEl.appendChild(card);
+            });
+        }
+
+        function openResetModal() {
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        function confirmResetQuiz() {
+            state = { answers: {}, drafts: {}, currentIndex: 0 };
+            currentIndex = 0;
+            saveState();
+            closeResetModal();
+            renderQuestion();
+            if (!document.getElementById('summarySection').classList.contains('hidden')) {
+                renderSummary();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                navigateQuestion(currentIndex + 1);
+            } else if (e.key === 'ArrowLeft') {
+                navigateQuestion(currentIndex - 1);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuestion();
+        });
+    </script>
+</body>
+</html>
